@@ -8,7 +8,7 @@ return {
         vim.g.loaded_netrwPlugin = 1
         nvimtree.setup({
             view = {
-                width = 35,
+                width = 50,
                 relativenumber = true,
             },
             -- change folder arrow icons
@@ -20,7 +20,7 @@ return {
                     glyphs = {
                         folder = {
                             arrow_closed = "", -- arrow when folder is closed
-                            arrow_open = "", -- arrow when folder is open
+                            arrow_open = "",   -- arrow when folder is open
                         },
                     },
                 },
@@ -44,20 +44,30 @@ return {
             on_attach = function(bufnr)
                 local api = require('nvim-tree.api')
                 local function opts(desc)
-                  return { desc = 'nvim-tree: ' .. desc, buffer = bufnr, noremap = true, silent = true, nowait = true }
+                    return { desc = 'nvim-tree: ' .. desc, buffer = bufnr, noremap = true, silent = true, nowait = true }
+                end
+
+                -- Remove default mappings for Ctrl+E
+                local function remove_default_mapping(key)
+                    vim.keymap.del('n', key, { buffer = bufnr })
                 end
 
                 -- Default mappings
                 api.config.mappings.default_on_attach(bufnr)
 
+                -- Try to remove Ctrl+E binding if it exists
+                remove_default_mapping('<C-e>')
+
                 -- Custom mappings
                 vim.keymap.set('n', '<C-v>', api.node.open.vertical, opts('Open: Vertical Split'))
+                vim.keymap.set('n', '<C-h>', api.node.open.horizontal, opts('Open: Horizontal Split'))
             end,
         })
         -- set keymaps
         local keymap = vim.keymap -- for conciseness
         keymap.set("n", "<leader>ee", "<cmd>NvimTreeToggle<CR>", { desc = "Toggle file explorer" })
-        keymap.set("n", "<leader>ef", "<cmd>NvimTreeFindFileToggle<CR>", { desc = "Toggle file explorer on current file" })
+        keymap.set("n", "<leader>ef", "<cmd>NvimTreeFindFileToggle<CR>",
+            { desc = "Toggle file explorer on current file" })
         keymap.set("n", "<leader>ec", "<cmd>NvimTreeCollapse<CR>", { desc = "Collapse file explorer" })
         keymap.set("n", "<leader>er", "<cmd>NvimTreeRefresh<CR>", { desc = "Refresh file explorer" })
     end

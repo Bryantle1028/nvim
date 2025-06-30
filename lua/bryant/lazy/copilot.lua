@@ -2,8 +2,16 @@ return {
     "github/copilot.vim",
     lazy = false,
     config = function()
+        -- Set NODE_TLS_REJECT_UNAUTHORIZED environment variable
+        vim.env.NODE_TLS_REJECT_UNAUTHORIZED = '0'
+
+        -- Additional TLS options that might help
+        vim.g.copilot_node_command_options =
+        '--no-warnings --no-deprecation --no-force-node-api --tls-min-v1.0 --insecure'
+
         -- Make sure Copilot is enabled
         vim.g.copilot_enabled = true
+
         -- Enable for all filetypes
         vim.g.copilot_filetypes = {
             ["*"] = true,
