@@ -27,7 +27,6 @@ return {
         require("mason-lspconfig").setup({
             ensure_installed = {
                 "lua_ls",
-                "gopls",
                 "pyright",
                 "marksman",
             },
@@ -62,22 +61,6 @@ return {
                             local current_dir = util.path.dirname(fname)
                             return git_root or current_dir
                         end,
-                    }
-                end,
-                ["gopls"] = function()
-                    require("lspconfig").gopls.setup {
-                        capabilities = capabilities,
-                        settings = {
-                            gopls = {
-                                analyses = {
-                                    unusedparams = true,
-                                },
-                                staticcheck = true,
-                                gofumpt = true,
-                                usePlaceholders = true,
-                                experimentalPostfixCompletions = true,
-                            },
-                        },
                     }
                 end,
                 ["lua_ls"] = function()
@@ -138,7 +121,6 @@ return {
             sources = {
                 ruff_format,
                 prettier,
-                null_ls.builtins.formatting.goimports,
                 null_ls.builtins.diagnostics.markdownlint,
             },
         })
